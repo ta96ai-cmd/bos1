@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary:   #0a0a0f;
+    --bg-secondary: #111118;
+    --bg-surface:   #18181f;
+    --bg-elevated:  #1f1f28;
+    --border:       #2a2a35;
+    --border-muted: #1e1e28;
+    --text-primary: #f0f0f5;
+    --text-muted:   #8888a0;
+    --text-faint:   #44445a;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-[--bg-primary] text-[--text-primary];
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  }
+
+  * {
+    @apply border-[--border];
+  }
+}
+
+@layer components {
+  /* Consistent badge component */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded text-xs font-medium;
+  }
+
+  /* Card surface */
+  .card {
+    @apply bg-[--bg-surface] border border-[--border] rounded-lg;
+  }
+
+  /* Input base */
+  .input {
+    @apply bg-[--bg-elevated] border border-[--border] rounded-md px-3 py-2
+           text-sm text-[--text-primary] placeholder-[--text-faint]
+           focus:outline-none focus:ring-1 focus:ring-brand-600
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white
+           px-4 py-2 rounded-md text-sm font-medium
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-[--bg-elevated] hover:bg-[--border] text-[--text-primary]
+           border border-[--border]
+           px-4 py-2 rounded-md text-sm font-medium
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply bg-red-600 hover:bg-red-500 text-white
+           px-4 py-2 rounded-md text-sm font-medium
+           transition-colors duration-150
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Table styles */
+  .table-header {
+    @apply text-xs font-medium text-[--text-muted] uppercase tracking-wider;
+  }
+
+  .table-row {
+    @apply border-b border-[--border-muted] hover:bg-[--bg-elevated] transition-colors;
+  }
+
+  .table-cell {
+    @apply px-4 py-3 text-sm;
+  }
+
+  /* At-risk indicators */
+  .at-risk-border {
+    @apply border-l-2 border-l-red-500;
+  }
+
+  /* Kanban card */
+  .kanban-card {
+    @apply card p-3 cursor-pointer hover:border-brand-600/50 transition-colors;
+  }
+}
