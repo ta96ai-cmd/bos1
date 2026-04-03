@@ -13,7 +13,7 @@ export default async function ClientsPage() {
     .order('name', { ascending: true });
 
   const byClass = { A: 0, B: 0, C: 0 };
-  for (const c of clients) {
+  for (const c of (clients ?? [])) {
     byClass[c.classification as 'A' | 'B' | 'C']++;
   }
 
